@@ -1,26 +1,62 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import { Routes, Route } from "react-router-dom";
+import ProtectedRoute from "./components/ProtectedRoute";
 
-function App() {
+import HomePage from "./app/pages/HomePage";
+import ProfilePage from "./app/pages/ProfilePage";
+import ThreadDetail from "./components/ThreadDetail";
+import Login from "./components/Login";
+import Register from "./components/Register";
+import FollowsPage from "./app/pages/FollowsPage";
+import SearchPage from "./app/pages/SearchPage"; // ⬅️ baru
+
+import "./index.css";
+
+export default function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Routes>
+      <Route
+        path="/"
+        element={
+          <ProtectedRoute>
+            <HomePage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/thread/:id"
+        element={
+          <ProtectedRoute>
+            <ThreadDetail />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/follows"
+        element={
+          <ProtectedRoute>
+            <FollowsPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/search"
+        element={
+          <ProtectedRoute>
+            <SearchPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/profile"
+        element={
+          <ProtectedRoute>
+            <ProfilePage />
+          </ProtectedRoute>
+        }
+      />
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
+      <Route path="*" element={<div className="p-8 text-white">Not Found</div>} />
+    </Routes>
   );
 }
-
-export default App;
